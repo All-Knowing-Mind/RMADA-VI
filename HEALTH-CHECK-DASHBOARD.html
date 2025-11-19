@@ -1,0 +1,241 @@
+<!-- HEALTH CHECK DASHBOARD PANEL
+     Adicione este conteúdo a Operação.html após a seção de controles -->
+
+<!-- System Health Monitoring Dashboard -->
+<div id="healthCheckPanel" class="control-section" style="display:none; background:#f5f5f5; padding:20px; border-radius:8px; margin-bottom:20px; border-left:4px solid #FF6B6B;">
+    <h2 style="color:#FF6B6B; margin-top:0;">
+        <i class="fas fa-heartbeat"></i> Auto-CheckUp do Sistema
+    </h2>
+
+    <!-- Overall Status Indicator -->
+    <div id="overallStatus" style="background:white; padding:20px; border-radius:8px; margin-bottom:20px; text-align:center;">
+        <div id="healthStatus" style="font-size:2em; font-weight:bold; margin-bottom:10px;">
+            <span id="statusIcon">●</span>
+            <span id="statusText">Verificando...</span>
+        </div>
+        <div style="font-size:0.9em; color:#666;">
+            Última verificação: <span id="lastCheckTime">--:--:--</span>
+        </div>
+    </div>
+
+    <!-- Component Status Grid -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:12px; margin-bottom:20px;">
+        
+        <div class="health-component">
+            <div class="component-label">🌐 Website</div>
+            <div id="componentWebsite" class="component-status">-</div>
+        </div>
+
+        <div class="health-component">
+            <div class="component-label">🔌 APIs</div>
+            <div id="componentAPIs" class="component-status">-</div>
+        </div>
+
+        <div class="health-component">
+            <div class="component-label">📡 WebSocket</div>
+            <div id="componentWebSocket" class="component-status">-</div>
+        </div>
+
+        <div class="health-component">
+            <div class="component-label">🔐 VPN</div>
+            <div id="componentVPN" class="component-status">-</div>
+        </div>
+
+        <div class="health-component">
+            <div class="component-label">📍 Dispositivos</div>
+            <div id="componentDevices" class="component-status">-</div>
+        </div>
+
+        <div class="health-component">
+            <div class="component-label">🔗 Conectividade</div>
+            <div id="componentConnectivity" class="component-status">-</div>
+        </div>
+
+    </div>
+
+    <!-- Detailed Metrics -->
+    <div style="background:white; padding:15px; border-radius:8px; margin-bottom:20px;">
+        <h3 style="margin-top:0; font-size:1em; color:#333;">📊 Métricas Detalhadas</h3>
+        
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:10px;">
+            
+            <div style="background:#f9f9f9; padding:10px; border-radius:4px; border-left:3px solid #2196F3;">
+                <div style="font-size:0.85em; color:#666;">Dispositivos Online</div>
+                <div id="metricsDevicesCount" style="font-size:1.5em; font-weight:bold; color:#2196F3;">0</div>
+            </div>
+
+            <div style="background:#f9f9f9; padding:10px; border-radius:4px; border-left:3px solid #4CAF50;">
+                <div style="font-size:0.85em; color:#666;">APIs Saudáveis</div>
+                <div id="metricsAPIsHealth" style="font-size:1.5em; font-weight:bold; color:#4CAF50;">0/0</div>
+            </div>
+
+            <div style="background:#f9f9f9; padding:10px; border-radius:4px; border-left:3px solid #FF9800;">
+                <div style="font-size:0.85em; color:#666;">Uptime</div>
+                <div id="metricsUptime" style="font-size:1.5em; font-weight:bold; color:#FF9800;">--:--:--</div>
+            </div>
+
+            <div style="background:#f9f9f9; padding:10px; border-radius:4px; border-left:3px solid #9C27B0;">
+                <div style="font-size:0.85em; color:#666;">Uso de Memória</div>
+                <div id="metricsMemory" style="font-size:1.5em; font-weight:bold; color:#9C27B0;">--</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Auto-Repair Status -->
+    <div id="repairStatusDiv" style="background:white; padding:15px; border-radius:8px; margin-bottom:20px; display:none;">
+        <h3 style="margin-top:0; font-size:1em; color:#333;">🔧 Auto-Reparos</h3>
+        
+        <div style="background:#f9f9f9; padding:10px; border-radius:4px; margin-bottom:10px;">
+            <div style="font-size:0.9em; color:#666;">Último Reparo:</div>
+            <div id="lastRepairInfo" style="color:#333; margin-top:5px;">-</div>
+        </div>
+
+        <div style="background:#f0f0f0; padding:10px; border-radius:4px; max-height:150px; overflow-y:auto;">
+            <div style="font-size:0.9em; color:#666; margin-bottom:5px;">Histórico de Reparos:</div>
+            <div id="repairHistoryList" style="font-size:0.85em;">
+                <div style="color:#999;">Nenhum reparo realizado</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Events Log -->
+    <div style="background:white; padding:15px; border-radius:8px; margin-bottom:20px;">
+        <h3 style="margin-top:0; font-size:1em; color:#333;">📋 Log de Eventos</h3>
+        
+        <div id="eventsLog" style="background:#f0f0f0; padding:10px; border-radius:4px; max-height:200px; overflow-y:auto; font-size:0.85em; font-family:monospace;">
+            <div style="color:#999;">Aguardando eventos...</div>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:10px; margin-bottom:20px;">
+        <button id="forceHealthCheckBtn" style="background:#2196F3; color:white; border:none; padding:12px; border-radius:4px; cursor:pointer; font-weight:bold;">
+            🔄 Verificar Agora
+        </button>
+        <button id="viewDetailedReportBtn" style="background:#9C27B0; color:white; border:none; padding:12px; border-radius:4px; cursor:pointer; font-weight:bold;">
+            📊 Relatório Detalhado
+        </button>
+        <button id="clearErrorsBtn" style="background:#FF9800; color:white; border:none; padding:12px; border-radius:4px; cursor:pointer; font-weight:bold;">
+            ✓ Listar Problemas
+        </button>
+        <button id="systemDiagnosticsBtn" style="background:#f44336; color:white; border:none; padding:12px; border-radius:4px; cursor:pointer; font-weight:bold;">
+            🔍 Diagnóstico
+        </button>
+    </div>
+
+</div>
+
+<!-- IP Manager Dashboard -->
+<div id="ipManagerPanel" class="control-section" style="display:none; background:#f5f5f5; padding:20px; border-radius:8px; margin-bottom:20px; border-left:4px solid #00BCD4;">
+    <h2 style="color:#00BCD4; margin-top:0;">
+        <i class="fas fa-network-wired"></i> Gerenciador de IP Compartilhado
+    </h2>
+
+    <!-- Network Status -->
+    <div style="background:white; padding:15px; border-radius:8px; margin-bottom:20px;">
+        <h3 style="margin-top:0; font-size:1em; color:#333;">🌐 Rede Privada</h3>
+        
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:10px;">
+            
+            <div style="background:#e1f5fe; padding:10px; border-radius:4px;">
+                <div style="font-size:0.85em; color:#666;">Endereço de Rede</div>
+                <div style="font-size:1.1em; font-weight:bold; color:#00838F;">10.0.0.0/24</div>
+            </div>
+
+            <div style="background:#e1f5fe; padding:10px; border-radius:4px;">
+                <div style="font-size:0.85em; color:#666;">Gateway</div>
+                <div style="font-size:1.1em; font-weight:bold; color:#00838F;">10.0.0.1</div>
+            </div>
+
+            <div style="background:#e1f5fe; padding:10px; border-radius:4px;">
+                <div style="font-size:0.85em; color:#666;">IPs Alocados</div>
+                <div id="ipAllocatedCount" style="font-size:1.1em; font-weight:bold; color:#00838F;">0/254</div>
+            </div>
+
+            <div style="background:#e1f5fe; padding:10px; border-radius:4px;">
+                <div style="font-size:0.85em; color:#666;">Utilização</div>
+                <div id="ipUtilization" style="font-size:1.1em; font-weight:bold; color:#00838F;">0%</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- IP Allocation Table -->
+    <div style="background:white; padding:15px; border-radius:8px; margin-bottom:20px;">
+        <h3 style="margin-top:0; font-size:1em; color:#333;">📍 Dispositivos com IP Alocado</h3>
+        
+        <div id="ipAllocationTable" style="max-height:300px; overflow-y:auto;">
+            <div style="color:#999; text-align:center; padding:20px;">
+                Carregando alocações...
+            </div>
+        </div>
+    </div>
+
+    <!-- ARP Table -->
+    <div style="background:white; padding:15px; border-radius:8px; margin-bottom:20px;">
+        <h3 style="margin-top:0; font-size:1em; color:#333;">🔗 Tabela ARP (MAC → IP)</h3>
+        
+        <div id="arpTableDiv" style="max-height:300px; overflow-y:auto;">
+            <div style="color:#999; text-align:center; padding:20px;">
+                Carregando tabela ARP...
+            </div>
+        </div>
+    </div>
+
+    <!-- IP Conflicts -->
+    <div id="ipConflictsDiv" style="background:white; padding:15px; border-radius:8px; margin-bottom:20px; display:none;">
+        <h3 style="margin-top:0; font-size:1em; color:#FF5252;">⚠️ Conflitos Detectados</h3>
+        
+        <div id="ipConflictsList" style="background:#ffebee; padding:10px; border-radius:4px; font-size:0.9em;">
+            <!-- Conflitos serão exibidos aqui -->
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:10px;">
+        <button id="refreshIPStatusBtn" style="background:#00BCD4; color:white; border:none; padding:12px; border-radius:4px; cursor:pointer; font-weight:bold;">
+            🔄 Atualizar Status
+        </button>
+        <button id="viewNetworkReportBtn" style="background:#0097A7; color:white; border:none; padding:12px; border-radius:4px; cursor:pointer; font-weight:bold;">
+            📊 Relatório de Rede
+        </button>
+        <button id="cleanupExpiredIPsBtn" style="background:#FF9800; color:white; border:none; padding:12px; border-radius:4px; cursor:pointer; font-weight:bold;">
+            🧹 Limpar Expirados
+        </button>
+    </div>
+
+</div>
+
+<style>
+.health-component {
+    background: white;
+    padding: 12px;
+    border-radius: 4px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+.component-label {
+    font-size: 0.9em;
+    color: #666;
+    margin-bottom: 8px;
+}
+
+.component-status {
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.component-status.healthy {
+    color: #4CAF50;
+}
+
+.component-status.degraded {
+    color: #FF9800;
+}
+
+.component-status.unhealthy {
+    color: #f44336;
+}
+</style>

@@ -1,0 +1,95 @@
+<!-- CONTROLES POR ROLE - ADICIONAR APÓS o elemento com id="chartsGrid" -->
+
+<!-- Painéis de Controle Dinâmicos -->
+<div id="controlPanels">
+
+    <!-- PAINEL VPN (Proprietário + Defesa Civil) -->
+    <div id="vpnPanel" class="control-section" style="display:none; background:#f5f5f5; padding:20px; border-radius:8px; margin-bottom:20px; border-left:4px solid #2196F3;">
+        <h2 style="color:#2196F3; margin-top:0;">
+            <i class="fas fa-network-wired"></i> Monitoramento VPN
+        </h2>
+        
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(180px, 1fr)); gap:15px; margin-bottom:15px;">
+            <div style="background:white; padding:12px; border-radius:4px; border:1px solid #ddd;">
+                <div style="font-size:0.9em; color:#666;">Status VPN</div>
+                <div id="vpnStatus" style="color:#4CAF50; font-weight:bold; font-size:1.2em;">● Conectado</div>
+            </div>
+            
+            <div style="background:white; padding:12px; border-radius:4px; border:1px solid #ddd;">
+                <div style="font-size:0.9em; color:#666;">Peers Ativos</div>
+                <div id="vpnPeers" style="color:#2196F3; font-weight:bold; font-size:1.2em;">0</div>
+            </div>
+            
+            <div style="background:white; padding:12px; border-radius:4px; border:1px solid #ddd;">
+                <div style="font-size:0.9em; color:#666;">Throughput</div>
+                <div id="vpnThroughput" style="color:#FF9800; font-weight:bold; font-size:1.2em;">0 Mbps</div>
+            </div>
+            
+            <div style="background:white; padding:12px; border-radius:4px; border:1px solid #ddd;">
+                <div style="font-size:0.9em; color:#666;">Uptime</div>
+                <div id="vpnUptime" style="color:#9C27B0; font-weight:bold; font-size:1.2em;">--:--:--</div>
+            </div>
+        </div>
+
+        <!-- Controles (apenas Proprietário) -->
+        <div id="vpnControls" style="display:none; background:white; padding:15px; border-radius:4px; border-top:2px solid #2196F3;">
+            <h3 style="margin-top:0; font-size:1em; color:#333;">Controle VPN</h3>
+            <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(140px, 1fr)); gap:10px;">
+                <button id="vpnRestartBtn" style="background:#FF9800; color:white; border:none; padding:10px; border-radius:4px; cursor:pointer; font-weight:bold;">⟳ Reiniciar</button>
+                <button id="vpnResetBtn" style="background:#f44336; color:white; border:none; padding:10px; border-radius:4px; cursor:pointer; font-weight:bold;">↻ Reset</button>
+                <button id="vpnStatsBtn" style="background:#2196F3; color:white; border:none; padding:10px; border-radius:4px; cursor:pointer; font-weight:bold;">📊 Estatísticas</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAINEL DE DISPOSITIVOS (Proprietário apenas) -->
+    <div id="deviceControlPanel" class="control-section" style="display:none; background:#f5f5f5; padding:20px; border-radius:8px; margin-bottom:20px; border-left:4px solid #4CAF50;">
+        <h2 style="color:#4CAF50; margin-top:0;">
+            <i class="fas fa-microchip"></i> Controle de Dispositivos
+        </h2>
+        
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:10px; margin-bottom:20px;">
+            <button id="addDeviceBtn" style="background:#4CAF50; color:white; border:none; padding:12px; border-radius:4px; cursor:pointer; font-weight:bold;">➕ Adicionar</button>
+            <button id="configThresholdBtn" style="background:#2196F3; color:white; border:none; padding:12px; border-radius:4px; cursor:pointer; font-weight:bold;">⚙️ Thresholds</button>
+            <button id="backupDataBtn" style="background:#9C27B0; color:white; border:none; padding:12px; border-radius:4px; cursor:pointer; font-weight:bold;">💾 Backup</button>
+            <button id="resetDataBtn" style="background:#f44336; color:white; border:none; padding:12px; border-radius:4px; cursor:pointer; font-weight:bold;">🔄 Limpar</button>
+        </div>
+
+        <!-- Gerenciamento de Dispositivos -->
+        <div style="background:white; padding:15px; border-radius:4px;">
+            <h3 style="margin-top:0; font-size:1em; color:#333;">Dispositivos Conectados</h3>
+            <div id="devicesList" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:10px;">
+                <!-- Dispositivos serão adicionados dinamicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- PAINEL DE ADMINISTRAÇÃO (Proprietário apenas) -->
+    <div id="adminPanel" class="control-section" style="display:none; background:#f5f5f5; padding:20px; border-radius:8px; margin-bottom:20px; border-left:4px solid #f44336;">
+        <h2 style="color:#f44336; margin-top:0;">
+            <i class="fas fa-cogs"></i> Administração
+        </h2>
+        
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:10px; margin-bottom:20px;">
+            <button id="logsBtn" style="background:#9C27B0; color:white; border:none; padding:12px; border-radius:4px; cursor:pointer; font-weight:bold;">📋 Logs</button>
+            <button id="settingsBtn" style="background:#607D8B; color:white; border:none; padding:12px; border-radius:4px; cursor:pointer; font-weight:bold;">⚙️ Configurações</button>
+            <button id="usersBtn" style="background:#00796B; color:white; border:none; padding:12px; border-radius:4px; cursor:pointer; font-weight:bold;">👥 Usuários</button>
+            <button id="logoutBtn" style="background:#f44336; color:white; border:none; padding:12px; border-radius:4px; cursor:pointer; font-weight:bold;">🚪 Sair</button>
+        </div>
+    </div>
+
+</div>
+
+<!-- INDICADOR DE PERFIL DO USUÁRIO -->
+<div id="userProfileBar" style="display:none; position:fixed; top:60px; right:20px; background:white; padding:15px; border-radius:8px; box-shadow:0 2px 10px rgba(0,0,0,0.1); z-index:100; max-width:300px;">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+        <h4 style="margin:0; color:#333;">Perfil do Usuário</h4>
+        <button onclick="document.getElementById('userProfileBar').style.display='none'" style="background:none; border:none; font-size:1.2em; cursor:pointer;">×</button>
+    </div>
+    <div style="padding:10px; background:#f9f9f9; border-radius:4px;">
+        <p style="margin:5px 0;"><strong>Role:</strong> <span id="profileRole">-</span></p>
+        <p style="margin:5px 0;"><strong>Status:</strong> <span id="profileStatus">-</span></p>
+        <p style="margin:5px 0;"><strong>Token:</strong> <span id="profileTokenStatus" style="font-size:0.8em;">-</span></p>
+        <p style="margin:5px 0;"><strong>Conectado:</strong> <span id="profileConnected">-</span></p>
+    </div>
+</div>
